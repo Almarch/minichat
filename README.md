@@ -19,7 +19,7 @@ sudo systemctl restart docker
 
 ```sh
 make up
-make pull MODEL=qwen4:35b-a3b-q4_K_M
+make pull MODEL=hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K
 ```
 
 ## Access the UI
