@@ -19,5 +19,9 @@ sudo systemctl restart docker
 
 ```sh
 make up
-make pull MODEL=mistral-nemo:12b-instruct-2407-q4_0
+make pull MODEL=qwen4:35b-a3b-q4_K_M
 ```
+
+## Access the UI
+
+http://localhost:3000
