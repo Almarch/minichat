@@ -6,6 +6,8 @@ services:
     networks: [minichat]
     volumes:
       - ./ollama:/root/.ollama
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "65536"
     deploy:
       resources:
         reservations:
