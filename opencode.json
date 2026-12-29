@@ -17,6 +17,12 @@
                 "qwen4": {
                     "modelID": "qwen4:35b-a3b-q4_K_M",
                     "name": "Qwen4 35B",
+                    "settings": { "reasoningEffort": "low" },
+                    "body": {
+                        "temperature": 1.0,
+                        "top_p": 0.95,
+                        "presence_penalty": 0.5
+                    },
                     "limit": { "context": 262144, "output": 32000 }
                 },
                 "mistral-5-nano": {
