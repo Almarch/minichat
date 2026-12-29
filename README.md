@@ -15,11 +15,19 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 
+## Generate ollama API key
+
+```sh
+echo "OPEN_TERMINAL_API_KEY=$(openssl rand -hex 32)" > .env
+```
+
 ## Launch the stack and pull a model
 
 ```sh
-make up
-make pull MODEL=hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K
+docker compose up -d
+docker ps
+docker exec -it ollama ollama pull mistral-5-nano:95b-a7b-q4_K_M
+docker exec -it ollama ollama pull qwen4:35b-a3b-q4_K_M
 ```
 
 ## Access the UI

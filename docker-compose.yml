@@ -7,7 +7,8 @@ services:
     volumes:
       - ./ollama:/root/.ollama
     environment:
-      OLLAMA_CONTEXT_LENGTH: "65536"
+      OLLAMA_KEEP_ALIVE: "60m"
+      OLLAMA_CONTEXT_LENGTH: "262144"
       OLLAMA_FLASH_ATTENTION: "1"
       OLLAMA_KV_CACHE_TYPE: "q8_0"
     deploy:
@@ -25,14 +26,54 @@ services:
     networks: [minichat]
     depends_on:
       - ollama
+      - open-terminal
     ports:
       - "3000:8080"
     environment:
       OLLAMA_BASE_URL: http://ollama:11434
       WEBUI_AUTH: "true"
+      # No access_grants: the terminal is restricted to admins
+      MACHINE_CONNECTIONS: >-
+        [{
+          "id": "open-terminal",
+          "name": "Open Terminal",
+          "enabled": true,
+          "url": "http://open-terminal:8000",
+          "key": "${OPEN_TERMINAL_API_KEY:?missing in .env}",
+          "auth_type": "bearer",
+          "config": {}
+        }]
     volumes:
       - ./webui:/app/backend/data
+
+  open-terminal:
+    build:
+      context: .
+      dockerfile: terminal-and-code.Dockerfile
+    container_name: open-terminal
+    restart: unless-stopped
+    networks: [minichat]
+    depends_on:
+      - ollama
+    # No published port: only reachable from the minichat network
+    environment:
+      OPEN_TERMINAL_API_KEY: ${OPEN_TERMINAL_API_KEY:?missing in .env}
+      OPEN_TERMINAL_START_DIR: "~/data"
+      # Outbound whitelist, everything else is blocked
+      OPEN_TERMINAL_ALLOWED_DOMAINS: "ollama,pypi.org,files.pythonhosted.org"
+    cap_add:
+      - NET_ADMIN  # Needed to set the firewall, dropped before the server starts
+    volumes:
+      - terminal-home:/home/user
+      - ./data:/home/user/data
+      - ./opencode.json:/etc/opencode/opencode.json:ro
+    mem_limit: 16g
+    cpus: 8
+    pids_limit: 1024
 
 networks:
   minichat:
     driver: bridge
+
+volumes:
+  terminal-home:

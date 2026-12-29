@@ -1,0 +1,25 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "model": "ollama/qwen4",
+    "providers": {
+        "ollama": {
+            "name": "Ollama",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "settings": {
+                "baseURL": "http://ollama:11434/v1"
+            },
+            "models": {
+                "qwen4": {
+                    "modelID": "qwen4:35b-a3b-q4_K_M",
+                    "name": "Qwen4 35B",
+                    "limit": { "context": 262144, "output": 32000 }
+                },
+                "mistral-5-nano": {
+                    "modelID": "mistral-5-nano:95b-a7b-q4_K_M",
+                    "name": "Mistral 5 Nano",
+                    "limit": { "context": 262144, "output": 32000 }
+                }
+            }
+        }
+    }
+}
