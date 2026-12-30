@@ -21,13 +21,38 @@ sudo systemctl restart docker
 echo "OPEN_TERMINAL_API_KEY=$(openssl rand -hex 32)" > .env
 ```
 
-## Launch the stack and pull a model
+## Launch the stack
 
 ```sh
 docker compose up -d
-docker ps
-docker exec -it ollama ollama pull mistral-5-nano:95b-a7b-q4_K_M
-docker exec -it ollama ollama pull qwen4:35b-a3b-q4_K_M
+```
+
+## Download the models
+
+Download Mistral 5 Nano (mxfp4 + q8):
+
+```sh
+docker exec -it ollama ollama pull hf.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF:MXFP4
+```
+
+Download Qwen 4 (q8):
+
+```sh
+REPO=ggml-org/Qwen4-35B-A3B-GGUF
+QUANT=Q8_0
+NAME=qwen4:35b-a3b-q8_0
+
+# Download the shards and the vision projector
+docker run --rm -v "$PWD/ollama/import:/data" python:3.12-slim sh -c \
+  "pip -q install huggingface_hub && hf download $REPO --include 'mmproj*' --include '*-$QUANT-*' --local-dir /data"
+
+# Import into ollama: chat template and metadata are read from the GGUF
+docker exec ollama sh -c "cd /root/.ollama/import \
+  && printf 'FROM ./*-$QUANT-*.gguf\nFROM ./mmproj*.gguf\n' > Modelfile \
+  && ollama create $NAME"
+
+# Once the model runs fine
+docker exec ollama rm -rf /root/.ollama/import
 ```
 
 ## Access the UI

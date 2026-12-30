@@ -15,19 +15,19 @@
             },
             "models": {
                 "qwen4": {
-                    "modelID": "qwen4:35b-a3b-q4_K_M",
-                    "name": "Qwen4 35B",
+                    "modelID": "qwen4:35b-a3b-q8_0",
+                    "name": "Qwen4",
                     "settings": { "reasoningEffort": "low" },
                     "body": {
                         "temperature": 1.0,
                         "top_p": 0.95,
-                        "presence_penalty": 0.5
+                        "presence_penalty": 1
                     },
                     "limit": { "context": 262144, "output": 32000 }
                 },
-                "mistral-5-nano": {
-                    "modelID": "mistral-5-nano:95b-a7b-q4_K_M",
-                    "name": "Mistral 5 Nano",
+                "mistral5-nano": {
+                    "modelID": "hf.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF:MXFP4",
+                    "name": "Mistral5 Nano",
                     "limit": { "context": 262144, "output": 32000 }
                 }
             }
